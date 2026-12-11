@@ -86,6 +86,9 @@ To explore the project:
 
 **Note:** API credentials and environment variables should be configured separately. Never commit API keys or sensitive credentials to GitHub.
 
+## What broke first: 
+When I got to the multi-agent stages of my n8n workflow, nodes started failing with 429 "rate_limited" errors from Mistral's free tier. AI Agent nodes call the model several times in a row, so they quickly used up the free quota, and some agents ran while others didn't. To fix it, I added longer Wait nodes and Retry On Fail settings, pinned the outputs of nodes that already worked so tests stopped wasting quota, and trimmed oversized inputs. I also matched each model to the task: Google Gemini or OpenRouter for the agents doing complex analysis, and lighter models for simple steps, which kept the whole pipeline running within free limits.
+
 ## Future Enhancements
 
 - Expand product research to additional e-commerce marketplaces.
